@@ -1,0 +1,58 @@
+<template >
+    <div>    
+        <template lwc:if={showChart}>
+            <div class="custom-box slds-box  slds-text-align_center">
+                <lightning-layout>
+                        <lightning-layout-item size="3" padding="around-small" flexibility="no-grow">
+                            <div class="  slds-text-align_center">
+                                <div class="slds-text-heading_small">{sprintDuration} days</div>
+                                <div class="slds-text-body_regular">Sprint Length</div>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" padding="around-small" flexibility="no-grow">
+                            <div class="  slds-text-align_center">
+                                <div class="slds-text-heading_small">{plannedWorkItems}</div>
+                                <div class="slds-text-body_regular">Planned Work Items</div>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" padding="around-small" flexibility="no-grow">
+                            <div class="  slds-text-align_center">
+                                <div class="slds-text-heading_small">{plannedStoryPoints}</div>
+                                <div class="slds-text-body_regular">Planned Story Points</div>
+                            </div>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="3" padding="around-small" flexibility="no-grow">
+                            <div class="  slds-text-align_center">
+                                <div class="slds-text-heading_small">{storyPointAverage}</div>
+                                <div class="slds-text-body_regular">Recommended Story Points</div>
+                            </div>
+                        </lightning-layout-item>
+                </lightning-layout>
+                </div>
+        </template>
+        
+        <template lwc:if={showChart}>
+            <lightning-layout>
+                <lightning-layout-item size="12" padding="around-small" flexibility="no-grow">
+                    <c-chart type="bar" responsive="true">
+                        <c-dataset labels={chartLabels}>
+                            <c-data label="Story Points Complete" detail={chartData} backgroundcolor="rgb(11, 92, 171, 0.4)"
+                            bordercolor="rgb(11, 92, 171, 0.4)" fill="false" order="1" ></c-data>
+            
+                            <c-data label="Average Story Points" detail={storyPointAverageArray} backgroundcolor="rgb(11, 92, 171, 1)"
+                            bordercolor="rgb(11, 92, 171, 1)" fill="false" type="line" order="2"></c-data>
+                        </c-dataset>
+                        <c-tooltip position="nearest" mode="index" enabled="false"></c-tooltip>
+                        <c-title text={numOfSprints} position="top"></c-title>
+                        <c-point-configuration
+                            pointstyle="line"
+                        >
+                      </c-point-configuration>
+                        <c-cartesian-linear-axis axis="y" ticks-beginatzero="true"></c-cartesian-linear-axis>
+                    </c-chart>
+                </lightning-layout-item>
+            </lightning-layout>
+        </template>
+        
+    </div>
+</template>

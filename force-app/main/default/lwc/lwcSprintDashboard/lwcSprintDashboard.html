@@ -1,0 +1,146 @@
+<template>
+    <lightning-layout>
+        <lightning-layout-item size="8" padding="around-small">
+            <div class="custom-box slds-box  slds-text-align_center">
+                <div class="custom-box slds-box  slds-text-align_center">    
+                    <lightning-layout>
+                            <lightning-layout-item size="12" padding="around-small" flexibility="no-grow">
+                                <div class="">
+                                    <lightning-layout>
+                                        <lightning-layout-item size="6"  flexibility="no-grow">
+                                            <div class="slds-text-align_left ">
+                                                <div class="slds-text-body_regular"><strong>Overall Sprint Progress</strong> (Story Points)</div>
+                                            </div>
+                                        </lightning-layout-item>
+                                        <lightning-layout-item size="6"  flexibility="no-grow">
+                                            <div class="slds-text-align_right">
+                                                <div class="slds-text-body_regular">{daysLeft} days left</div>
+                                            </div>
+                                        </lightning-layout-item>
+                                    </lightning-layout>
+                                    <div class="slds-p-top_small">
+                                        <lightning-progress-bar value={workComplete} size="large"></lightning-progress-bar>
+                                    </div> 
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        <lightning-layout>
+                            <lightning-layout-item size="3" padding="around-small">
+                                <div class="  slds-text-align_center">
+                                    <div class="slds-text-heading_small">{elapsedTime}%</div>
+                                    <div class="slds-text-body_regular">Time Elapsed</div>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="3" padding="around-small" flexibility="no-grow">
+                                <div class="  slds-text-align_center">
+                                    <div class="slds-text-heading_small">{plannedStoryPoints}</div>
+                                    <div class="slds-text-body_regular">Planned Story Points</div>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="3" padding="around-small">
+                                <div class="  slds-text-align_center">
+                                    <div class="slds-text-heading_small">{workComplete}%</div>
+                                    <div class="slds-text-body_regular">{completedStoryPoints} out of {plannedStoryPoints} Points Completed</div>
+                                </div>
+                            </lightning-layout-item>
+                            <lightning-layout-item size="3" padding="around-small">
+                                <div class="  slds-text-align_center">
+                                    <div class="slds-text-heading_small">2</div>
+                                    <div class="slds-text-body_regular">Blocker(s)</div>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                </div>
+                    <div class="slds-text-align_center">
+                        <lightning-layout padding="around-small">
+                            <lightning-layout-item size="12" padding="around-small" flexibility="no-grow">
+                                <div class="slds-text-align_left" >
+                                    <div class="slds-text-body_regular"><strong>Sprint Burndown</strong></div>
+                                    <div class="slds-text-body_regular">{completedStoryPoints} points done, {remainingStoryPoints} points to go</div>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        
+                        <lightning-layout>
+                            <lightning-layout-item size="12" padding="around-small" flexibility="no-grow">
+                                <template lwc:if={showChart}>
+                                <c-chart type="line" responsive="true">
+                                    <c-dataset labels={burnDownLabels}>
+                                        <c-data label="Guideline" detail={averageBurnDownData} bordercolor="rgb(174, 174, 174)"
+                                        backgroundcolor="rgba(119, 185, 242, 0.2)"></c-data>
+                                        <c-data label="Remaining Work" detail={remainingWorkData} bordercolor="rgb(11, 92, 171)"
+                                        backgroundcolor="rgba(119, 185, 242, 0.2)"></c-data>
+                                    </c-dataset>
+                                    <c-legend position="bottom"></c-legend>
+                                    <c-tooltip position="nearest" mode="index" enabled="false"></c-tooltip>
+                                    <c-point-configuration
+                                        pointstyle="circle"
+                                        radius = 0
+                                        >
+                                    </c-point-configuration>
+                                    </c-chart>
+                                </template>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                        
+                    </div>
+            </div>
+            
+        </lightning-layout-item>
+        <lightning-layout-item size="4" padding="around-small" flexibility="no-grow">
+            <div class="custom-box slds-box">
+                <c-chart type="doughnut" responsive=false>
+                    <c-dataset labels='["TO DO", "IN-PROGRESS", "DONE"]'>
+                        <c-data label="Work Overview" detail={donutChartData} backgroundcolor='[
+                            "rgb(174, 174, 174)",
+                            "rgb(87, 163, 253)",
+                            "rgb(11, 92, 171)"
+                        ]'></c-data>
+                    </c-dataset>
+                    <c-legend position="left" display=false></c-legend>
+                    <c-arc-configuration bordercolor="rgb(255, 255, 255)"></c-arc-configuration>
+                </c-chart> 
+                <div>
+                    <div class="slds-text-heading_small"><strong>Status</strong></div>
+                    <div class="slds-text-body_regular slds-border_bottom">Total Work Items: {plannedWorkItems}</div>
+                    
+                    <div class="slds-border_bottom">
+                        <table class="slds-table slds-table_cell-buffer slds-table_header-hidden" aria-label=" Example headless table of Opportunities with no borders ">
+                            <tbody>
+                            <tr class="slds-hint-parent">
+                                
+                                <td data-label="Account Name">
+                                    <div class="slds-m-right_xx-small" style="background-color:rgb(174, 174, 174); width:15px; height: 15px; float:left"></div>
+                                    <div class="slds-m-left_xx-small" title="Cloudhub">To Do</div>
+                                </td>
+                                <td data-label="Close Date">
+                                <div class="slds-truncate slds-text-align_right" title="4/14/2015">{toDoWorkItems}</div>
+                                </td>
+                            </tr>
+                            <tr class="slds-hint-parent">
+                                <td data-label="Account Name">
+                                    <div class="slds-m-right_xx-small" style="background-color:rgb(87, 163, 253); width:15px; height: 15px; float:left"></div>
+                                    <div class="slds-m-left_xx-small" title="Cloudhub">In Progress</div>
+                                </td>
+                                <td data-label="Close Date">
+                                    <div class="slds-truncate slds-text-align_right" title="4/14/2015">{inprogressWorkItems}</div>
+                                </td>
+                            </tr>
+                            <tr class="slds-hint-parent">
+                                <td data-label="Account Name">
+                                    <div class="slds-m-right_xx-small" style="background-color:rgb(11, 92, 171); width:15px; height: 15px; float:left"></div>
+                                    <div class="slds-m-left_xx-small" title="Cloudhub">Done</div>
+                                </td>
+                                <td data-label="Close Date">
+                                    <div class="slds-truncate slds-text-align_right" title="4/14/2015">{completedWorkItems}</div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </lightning-layout-item>
+    </lightning-layout>   
+   
+</template>
